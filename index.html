@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAVINDO | Minggu 6: Sistem Baterai & Emergency Power</title>
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --secondary: #ff6d00;
+      --light: #e3f2fd;
+      --dark: #01579b;
+      --danger: #d32f2f;
+      --success: #2e7d32;
+      --text: #212121;
+      --bg: #f5f9ff;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(to right, var(--primary), var(--dark));
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      margin: 25px 0 15px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 1.3rem;
+      margin: 20px 0 12px;
+      color: var(--dark);
+    }
+    p, ul, ol {
+      margin-bottom: 16px;
+    }
+    ul, ol {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .highlight {
+      background-color: #fff8e1;
+      padding: 16px;
+      border-left: 4px solid var(--secondary);
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .pillar {
+      display: flex;
+      gap: 16px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .pillar-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--light);
+      padding: 20px;
+      border-radius: 10px;
+      border-top: 4px solid;
+    }
+    .head { border-color: #2196f3; }
+    .hand { border-color: #4caf50; }
+    .heart { border-color: #f44336; }
+    .habit { border-color: #9c27b0; }
+    .pillar-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    pre {
+      background: #263238;
+      color: #eeeeee;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+    .story {
+      background: #f9f9f9;
+      border-left: 4px solid var(--danger);
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .story h4 {
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+      .container { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 RAVINDO MARITIME LEARNING SYSTEM</h1>
+      <p>Semester 2: Sistem Kelistrikan Kapal & Kontrol Automasi</p>
+      <h2 style="color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">🔋 MINGGU 6: SISTEM BATERAI & EMERGENCY POWER</h2>
+      <p><em>"Apa yang Menyala Saat Listrik Utama Mati?"</em></p>
+    </header>
+
+    <main style="padding: 25px;">
+      <section>
+        <h2>1️⃣ IDENTITAS MODUL</h2>
+        <p><strong>Semester/Level:</strong> Semester 2 – Sistem Kelistrikan Kapal & Kontrol Automasi<br>
+        <strong>Minggu:</strong> 6 dari 16<br>
+        <strong>Judul Modul:</strong> Sistem Baterai & Emergency Power<br>
+        <strong>Judul Sederhana:</strong> "Cadangan Nyawa Listrik Kapal"<br>
+        <strong>Durasi Belajar Mandiri:</strong> 8 jam<br>
+        <strong>Durasi Kelas:</strong> 3 jam (inspeksi baterai + simulasi darurat)</p>
+
+        <p><strong>Fokus Minggu Ini:</strong><br>
+        Kamu akan belajar **sistem cadangan listrik**: baterai, panel emergency, dan beban penting yang tetap hidup saat listrik utama mati.</p>
+
+        <p><strong>Prasyarat:</strong><br>
+        - Sudah paham generator & proteksi (Minggu 4–5)<br>
+        - Pernah lihat ruang baterai di kapal atau simulator</p>
+
+        <p><strong>Yang Akan Kamu Pelajari:</strong><br>
+        - Jenis baterai kapal (lead-acid, Ni-Cd)<br>
+        - Beban emergency: lampu, komunikasi, kemudi<br>
+        - Pengisian & perawatan baterai<br>
+        - Uji otomatis sistem emergency</p>
+      </section>
+
+      <section>
+        <h2>2️⃣ TUJUAN PEMBELAJARAN</h2>
+        <p>Setelah minggu ini, kamu <strong>HARUS BISA:</strong></p>
+
+        <h3>A. Pengetahuan (Kamu TAHU):</h3>
+        <ol>
+          <li>Menjelaskan fungsi **sistem emergency power** sesuai aturan SOLAS</li>
+          <li>Menyebutkan **5 beban darurat wajib** yang tetap hidup saat listrik utama mati</li>
+          <li>Memahami prinsip pengisian baterai (**trickle charge** vs **boost charge**)</li>
+        </ol>
+
+        <h3>B. Keterampilan (Kamu BISA):</h3>
+        <ol>
+          <li>Memeriksa level elektrolit & tegangan baterai</li>
+          <li>Membersihkan terminal baterai dengan aman</li>
+          <li>Menjalankan uji otomatis sistem emergency</li>
+        </ol>
+
+        <h3>C. Sikap (Kamu PEDULI):</h3>
+        <ol>
+          <li>Tidak abaikan baterai "masih nyala" tapi sudah lemah</li>
+          <li>Rutin cek kondisi baterai meski tidak ada alarm</li>
+          <li>Jaga kebersihan & ventilasi ruang baterai</li>
+        </ol>
+
+        <h3>D. Kebiasaan (Kamu RUTIN):</h3>
+        <ol>
+          <li>Setiap shift: catat tegangan baterai di logbook</li>
+          <li>Setiap minggu: bersihkan terminal dari korosi</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3️⃣ THE 4 PILLARS OF LEARNING (HELD)</h2>
+        <div class="pillar">
+          <div class="pillar-card head">
+            <h4>🧠 HEAD (35%) - Kamu Harus PAHAM</h4>
+            <p><strong>Apa Itu Sistem Emergency Power?</strong></p>
+            <pre>Sistem cadangan listrik yang otomatis aktif
+saat listrik utama mati.
+
+Aturan SOLAS:
+• Nyala dalam ≤45 detik
+• Daya minimal: 30 menit (kargo)
+• Sumber: Battery bank (24V/110V DC)
+
+Beban Darurat Wajib:
+• Lampu darurat
+• Radio VHF
+• Kemudi darurat
+• Pompa bilge
+• Alarm kebakaran</pre>
+          </div>
+
+          <div class="pillar-card hand">
+            <h4>🔧 HAND (30%) - Kamu Harus BISA</h4>
+            <p><strong>Langkah Praktik:</strong></p>
+            <pre>1. Ukur tegangan baterai:
+   • Normal (24V): 25.2–25.8V
+   • Lemah: <24V → charge!
+
+2. Periksa level elektrolit:
+   • Di antara MIN–MAX
+   • Tambah air destilasi jika kurang
+
+3. Bersihkan terminal:
+   • Soda kue + sikat kawat
+   • Lap kering → oles grease</pre>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-card heart">
+            <h4>❤️ HEART (20%) - Kamu Harus PEDULI</h4>
+            <p><strong>Sikap Profesional:</strong></p>
+            <pre>• Baterai = nyawa terakhir kapal
+• Jangan anggap remeh lampu redup
+• Gas H₂ dari baterai bisa meledak!
+• Perawatan kecil hari ini = nyawa besok</pre>
+          </div>
+
+          <div class="pillar-card habit">
+            <h4>🔁 HABIT (15%) - Kamu Harus RUTIN</h4>
+            <p><strong>Checklist:</strong></p>
+            <pre>☐ Pagi: Cek tegangan & suhu
+☐ Sebelum shift: Pastikan charger ON
+☐ Mingguan: Bersihkan terminal
+☐ Bulanan: Uji auto-start sistem</pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4️⃣ MATERI INTI: BATERAI = NYAWA TERAKHIR KAPAL</h2>
+        <p>Taruna, bayangkan kapal di tengah badai malam hari. Tiba-tiba **listrik utama mati**. Mesin berhenti. Pompa tidak jalan. Gelap total.</p>
+        <p>Tapi... **lampu darurat menyala**, **radio masih hidup**, **kemudi darurat aktif**. Itu semua karena **sistem baterai emergency**!</p>
+
+        <div class="highlight">
+          <p><strong>Aturan SOLAS (keselamatan internasional):</strong><br>
+          Sistem emergency harus:<br>
+          - Nyala otomatis dalam **45 detik**<br>
+          - Bertahan minimal **30 menit**<br>
+          - Menyuplai semua peralatan keselamatan</p>
+        </div>
+
+        <h3>Analogi Sederhana: Baterai = Tabung Oksigen Selam</h3>
+        <p>Saat napas utama terputus, tabung oksigen menyelamatkanmu.<br>
+        Begitu juga baterai: saat listrik utama mati, **baterai menyelamatkan kapal**.</p>
+
+        <div class="story">
+          <h4>❤️ Cerita Nyata: Kapal Selamat Berkat Baterai yang Dirawat</h4>
+          <p><strong>Kejadian:</strong><br>
+          Kapal cargo di Selat Malaka, listrik utama mati karena korsleting. Gelap total. Tapi **lampu darurat menyala**, **VHF hidup**. Nakhoda bisa hubungi kapal lain minta bantuan. Tim SAR datang dalam 2 jam.</p>
+          <p><strong>Penyelamat:</strong><br>
+          - Baterai baru diganti 1 bulan lalu<br>
+          - Terminal dibersihkan tiap minggu<br>
+          - Charger otomatis berfungsi sempurna</p>
+          <p><strong>Pelajaran:</strong><br>
+          <strong>Perawatan baterai bukan tugas biasa — itu investasi nyawa.</strong></p>
+        </div>
+
+        <h3>Latihan di Kelas:</h3>
+        <p>Kamu akan:<br>
+        - Ukur tegangan baterai simulasi<br>
+        - Lakukan uji otomatis sistem emergency<br>
+        - Latihan komunikasi via VHF saat "darurat listrik"</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 RAVINDO MARITIME LEARNING SYSTEM | Untuk Taruna yang Ingin Menjadi Penjaga Nyawa Terakhir Kapal</p>
+      <p>⚓ Baterai yang Sehat = Harapan yang Hidup! 🔥</p>
+    </footer>
+  </div>
+</body>
+</html>
+
